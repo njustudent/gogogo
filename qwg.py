@@ -108,7 +108,7 @@ st.title("🍢 野串主攻队 · 增强版点单系统")
 # ========== 读取菜单数据 ==========
 @st.cache_data
 def load_menu():
-    df = pd.read_csv(r"d:\001code\112shaokao\menu.csv", encoding="utf-8-sig")
+    df = pd.read_csv(r"menu.csv", encoding="utf-8-sig")
     if "价格" in df.columns:
         df["价格"] = pd.to_numeric(df["价格"], errors="coerce").fillna(0.0)
     return df
@@ -254,3 +254,4 @@ if st.session_state.show_ticket and st.session_state.last_order_df is not None:
 # ========== 页脚 ==========
 st.markdown("---")
 st.markdown(f"© {datetime.now().year} 野串主攻队 · 烧烤点单系统")
+
